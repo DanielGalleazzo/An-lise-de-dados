@@ -1,4 +1,5 @@
-#
+#arquivo csv é muito grande, vou ter que fazer os commits sem colocar o arquivo
+
 
 import pandas as pd
 import numpy as np
