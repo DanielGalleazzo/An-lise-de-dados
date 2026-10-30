@@ -1,5 +1,7 @@
 import requests 
 import sys
+import pandas as pd
+import matplotlib.pyplot as plt
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -28,19 +30,30 @@ content = response.text
 if response.status_code == 200:
     commits = response.json()
     quantidade = 0 
+    datas = []
 
     for commit in commits:
-
+        
         data = commit["commit"]["author"]["date"] 
         mensagem = commit["commit"]["message"] #realmente, fazer essa chamada foi bem mais simples que em C
         print(data, "-", mensagem)
+        datas.append(data)
         quantidade += 1
-
 
 
     params["page"] += 1
     print("Quantidade de commits:" , quantidade)
-        
+
+    df = pd.DataFrame({"Data": pd.to_datetime(datas, utc=True)})
+    df["Data"] = df["Data"].dt.date
+
+    commits_por_dia = df.groupby("Data").size()
+
+    plt.figure(figsize=(12, 6))
+    plt.plot(commits_por_dia.index, commits_por_dia.values)
+    plt.grid(True)
+    plt.tight_layout()
+    plt.show()
 
 else:
     print("Erro:", response.status_code)
