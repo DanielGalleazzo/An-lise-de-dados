@@ -10,7 +10,7 @@ df = pd.read_csv (
     low_memory= False
 )
 hoje = date.now().strftime("%d/%m")
-
+print("testee oiee commmit funcionando??")
 for valor in df['Aniversario']:
     print(valor)
 
@@ -20,4 +20,6 @@ if str(valor) == hoje:
 else:
     print("Nao tem aniversariante hoje :(")  #vasco ref uber
 
-  
+
+
+
