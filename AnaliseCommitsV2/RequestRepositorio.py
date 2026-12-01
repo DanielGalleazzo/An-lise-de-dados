@@ -7,12 +7,9 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 usuario = "DanielGalleazzo"
 repositorio = "An-lise-de-dados"
-chave_api = ""
 
-headers = {
-    "User-Agent": "AppName/1.0",
-    "Authorization": f"Bearer {chave_api}"
-}
+
+
 
 url = f"https://api.github.com/repos/{usuario}/{repositorio}/commits"
 
