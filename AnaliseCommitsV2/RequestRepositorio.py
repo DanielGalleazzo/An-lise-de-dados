@@ -9,7 +9,9 @@ usuario = "DanielGalleazzo"
 repositorio = "An-lise-de-dados"
 
 
-
+headers = {
+    "User-Agent": "AppName/1.0"
+}
 
 url = f"https://api.github.com/repos/{usuario}/{repositorio}/commits"
 
