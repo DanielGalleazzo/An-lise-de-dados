@@ -20,7 +20,12 @@ df_mensal = (
     .resample("ME")
     .sum()
     .reset_index()
+    .sort_values("data", ascending=True)
+    .assign(ROI=lambda x: x["receita"] / x["investimento_marketing"])
 )
+
+
+print(df_mensal)
 
 fig, ax1 = plt.subplots(figsize=(14, 5))
 
@@ -30,8 +35,8 @@ ax1.plot(
     linestyle="-",
     color="blue",
 )
-ax1.set_ylabel("investimento no marketing")
-ax1.invert_yaxis()
+ax1.set_xlabel("Eixo X esquerda = investimento marketing, Eixo X direita = receita")
+
 
 ax2 = ax1.twinx()
 ax2.plot(df_mensal["data"], df_mensal["receita"], linestyle="-", color="green")
