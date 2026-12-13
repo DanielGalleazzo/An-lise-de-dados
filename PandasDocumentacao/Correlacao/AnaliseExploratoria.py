@@ -16,13 +16,13 @@ df["data"] = pd.to_datetime(df["data"])
 
 
 df_mensal = (
-    df.set_index("data")[["investimento_marketing", "receita"]]
+    df.set_index("data")[["desconto_pct", "ticket_medio","visitas_site"]]
     .resample("ME")
     .sum()
     .reset_index()
-    .sort_values("data", ascending=True)
-    .assign(ROI=lambda x: x["receita"] / x["investimento_marketing"])
-)
+    .sort_values("data", ascending=True))
+    #.assign(ROI=lambda x: x["receita"] / x["investimento_marketing"])
+
 
 
 print(df_mensal)
@@ -31,15 +31,32 @@ fig, ax1 = plt.subplots(figsize=(14, 5))
 
 ax1.plot(
     df_mensal["data"],
-    df_mensal["investimento_marketing"],
+    df_mensal["desconto_pct"],
     linestyle="-",
     color="blue",
+    label ="desconto"
 )
-ax1.set_xlabel("Eixo X esquerda = investimento marketing, Eixo X direita = receita")
+#ax1.set_xlabel("Eixo X esquerda = investimento marketing, Eixo X direita = receita")
 
 
 ax2 = ax1.twinx()
-ax2.plot(df_mensal["data"], df_mensal["receita"], linestyle="-", color="green")
 
+ax2.plot(df_mensal["data"],
+          df_mensal["ticket_medio"],
+         linestyle="-", 
+         color="green",
+         label = "ticket medio")
+
+ax3 = ax1.twinx()
+ax3.plot(
+    df_mensal["data"],
+    df_mensal["visitas_site"],
+    linestyle="--",
+    color="red",
+    label = "visitas"
+)
+linhas = ax1.get_lines() + ax2.get_lines() + ax3.get_lines()
+rotulos = [linha.get_label() for linha in linhas]
+ax1.legend(linhas, rotulos, loc="upper center", bbox_to_anchor=(0.5, 1.15), ncol=3)
 plt.tight_layout()
 plt.show()
