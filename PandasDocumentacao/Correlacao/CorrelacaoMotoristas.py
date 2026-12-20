@@ -13,10 +13,10 @@ df = pd.read_csv(
 
 df["data"] = pd.to_datetime(df["data"])
 
-df_corr = df[["tempo_entrega_min", "entregadores_ativos"]].dropna()
+df_corr = df[["tempo_entrega_min", "pedidos"]].dropna()
 
 correlacao = df_corr["tempo_entrega_min"].corr(
-    df_corr["entregadores_ativos"],
+    df_corr["pedidos"],
     method="pearson"
 )
 
@@ -26,7 +26,7 @@ fig, ax = plt.subplots(figsize=(10, 5))
 
 ax.scatter(
     df["tempo_entrega_min"],
-    df["entregadores_ativos"],
+    df["pedidos"],
     alpha=0.7,
     color="blue"
 )
@@ -35,7 +35,7 @@ ax.scatter(
 
 ax.set_title(f"Tempo de entrega vs entregadores ativos (Pearson: {correlacao:.4f})")
 ax.set_xlabel("Tempo de entrega (min)")
-ax.set_ylabel("Entregadores ativos")
+ax.set_ylabel("Pedidos")
 ax.grid(True, linestyle="--", alpha=0.4)
 
 plt.tight_layout()
