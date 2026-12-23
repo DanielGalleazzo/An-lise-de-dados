@@ -16,7 +16,7 @@ df["data"] = pd.to_datetime(df["data"])
 
 
 df_mensal = (
-    df.set_index("data")[["desconto_pct","taxa_conversao_pct"]]
+    df.set_index("data")[["desconto_pct","taxa_cancelamento_pct"]]
     .resample("ME")
     .mean()
     .reset_index()
@@ -33,15 +33,15 @@ ax1.plot(
     df_mensal["desconto_pct"],
     linestyle="-",
     color="blue",
-    label ="Desconto"
+    label ="Desconto %"
 )
 
 ax1.plot(
     df_mensal["data"],
-    df_mensal["taxa_conversao_pct"],
+    df_mensal["taxa_cancelamento_pct"],
     linestyle="-",
     color="green",
-    label ="Conversao"
+    label ="Cancelamento %"
 )
 
 
@@ -70,8 +70,8 @@ for _, linha in df_mensal.iterrows():
 
     
     ax1.annotate(
-        f"{linha['taxa_conversao_pct']:.1f}%",
-        xy=(linha["data"], linha["taxa_conversao_pct"]),
+        f"{linha['taxa_cancelamento_pct']:.1f}%",
+        xy=(linha["data"], linha["taxa_cancelamento_pct"]),
         xytext=(0, 8),
         textcoords="offset points",
         ha="center",
